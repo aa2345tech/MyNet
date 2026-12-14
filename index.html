@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><title>Myworth</title>
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#292326;--muted:#82777b;--line:#eee7e9;--accent:#70263b;--green:#286b52;--shadow:0 4px 16px rgba(63,28,40,.04)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#fff;color:var(--ink);padding:22px 18px 18px;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}header h1{margin:0;font-size:22px}header p{margin:5px 0 0;color:var(--muted);font-size:12px;letter-spacing:.02em}
+nav{display:flex;overflow:auto;gap:7px;padding:12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:67px;z-index:2}
+nav button{border:0;background:#faf7f8;color:#66565c;border-radius:10px;padding:9px 13px;white-space:nowrap;font-weight:600}nav button.active{background:var(--accent);color:white}
+main{max-width:760px;margin:auto;padding:18px 14px 90px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.eyebrow{color:var(--muted);font-size:12px}.big{font-size:30px;font-weight:750;margin:6px 0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#fcf9fa;border:1px solid var(--line);border-radius:12px;padding:13px}.metric strong{display:block;font-size:20px;margin-top:5px}
+h2{font-size:18px;margin:4px 0 13px}h3{font-size:15px;margin:0 0 9px}.btn{background:var(--accent);color:#fff;border:0;border-radius:11px;padding:12px 16px;font-weight:650;cursor:pointer;box-shadow:none}.btn.secondary{background:#f7f1f3;color:#511a2b}.btn.danger{background:#fbf3f4;color:#8d3046}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #e8dfe2;border-radius:10px;background:#fff;color:var(--ink);font:inherit;margin:5px 0 12px;outline:none}input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(112,38,59,.08)}label{font-size:12px;font-weight:650;color:#566174}form{margin-top:12px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.empty{text-align:center;color:var(--muted);padding:24px 8px}.pill{font-size:11px;border-radius:20px;background:#edf2ff;color:#244a9d;padding:5px 9px}.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);line-height:1.5}.bar{height:8px;background:#e9edf3;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;background:var(--green)}.pie-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:8px 0}.pie{width:174px;height:174px;border-radius:50%;flex:0 0 174px;background:#e9edf3}.legend{flex:1;min-width:150px}.legend-item{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px}.swatch{width:10px;height:10px;border-radius:3px;display:inline-block;flex:0 0 10px}.asset-actions{display:flex;flex-direction:column;align-items:flex-end;gap:5px}.smallbtn{padding:8px 10px;font-size:12px;margin:5px 0 0}
+@media(min-width:650px){main{padding-top:22px}.grid.three{grid-template-columns:repeat(3,1fr)}}
+/* Mobile-only responsive layer: desktop rules above remain untouched. */
+@media(max-width:649px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+ body{font-size:16px;max-width:100%;overflow-x:hidden;}
+ header{position:static;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;}
+ header p{font-size:14px;}
+ nav{top:0;display:flex;flex-wrap:wrap;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 12px;z-index:20;}
+ nav .mobile-nav-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:16px;font-weight:700;text-align:left;}
+ nav .mobile-nav-toggle .hamburger{font-size:21px;line-height:1;}
+ nav button[data-page]{display:none;width:100%;min-height:44px;padding:11px 13px;text-align:left;white-space:normal;font-size:16px;}
+ nav.menu-open button[data-page]{display:block;}
+ nav button[data-page].active{background:var(--accent);color:#fff;}
+ main{width:100%;max-width:100%;min-width:0;margin:0;padding:14px 12px calc(28px + env(safe-area-inset-bottom));}
+ .card{min-width:0;width:100%;padding:15px;border-radius:16px;overflow-wrap:anywhere;}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0;}
+ .grid>*{min-width:0;}
+ .metric{min-width:0;padding:11px;overflow-wrap:anywhere;}
+ .metric strong,.big{overflow-wrap:anywhere;word-break:break-word;}
+ .big{font-size:27px;}
+ .eyebrow,.notice,.empty,.legend-item,.pill{font-size:14px;}
+ .muted{overflow-wrap:anywhere;}
+ h2{font-size:19px;line-height:1.3;} h3{font-size:16px;}
+ label{display:block;font-size:14px;line-height:1.35;}
+ input,select,textarea{font-size:16px;min-height:44px;width:100%;max-width:100%;}
+ button,.btn{min-height:44px;max-width:100%;font-size:16px;}
+ .smallbtn{font-size:14px;padding:9px 10px;}
+ .actions{gap:8px;min-width:0;} .actions>*{max-width:100%;}
+ form{min-width:0;} form .grid{grid-template-columns:minmax(0,1fr);gap:0;}
+ .row{align-items:flex-start;gap:10px;min-width:0;}
+ .row>div{min-width:0;overflow-wrap:anywhere;}
+ .row>div:last-child{flex:0 0 auto;max-width:42%;}
+ .asset-actions{max-width:42%;}
+ .asset-actions button{white-space:normal;}
+ .pie-wrap{min-width:0;gap:12px;}
+ .pie{width:min(174px,48vw);height:min(174px,48vw);flex-basis:min(174px,48vw);}
+ .legend{min-width:0;max-width:100%;}
+ .legend-item{min-width:0;flex-wrap:wrap;overflow-wrap:anywhere;}
+ img,video,svg,canvas,iframe{max-width:100%;} iframe{width:100%;}
+ #app,*{min-width:0;}
+}
+@media(max-width:359px){
+ main{padding-left:10px;padding-right:10px;}
+ .grid{grid-template-columns:minmax(0,1fr);}
+ .row{flex-direction:column;}
+ .row>div:last-child,.asset-actions{max-width:100%;width:100%;}
+ .asset-actions{flex-direction:row;align-items:center;flex-wrap:wrap;}
+ .pie-wrap{flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:649px) and (orientation:landscape){header{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px;}}
+.price-entry{width:min(260px,45%);min-width:0}.price-entry input{width:100%}.price-update-list{margin:12px 0}.price-update-row{align-items:center}
+@media(max-width:649px){.price-entry{width:100%;max-width:none}.price-update-row{align-items:stretch}}
+
+.asset-folder{border:1px solid var(--line);border-radius:13px;margin-top:10px;overflow:hidden;background:#fff}
+.asset-folder-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:12px 14px;border:0;background:#fcf9fa;color:var(--ink);text-align:left;cursor:pointer}
+.folder-symbol{width:21px;height:18px;flex:0 0 auto;color:var(--accent);display:inline-flex;align-items:center;justify-content:center}.folder-symbol svg{display:block;width:21px;height:18px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.folder-name{font-weight:700;flex:1}.folder-count{font-size:12px;color:var(--muted)}.folder-chevron{font-size:20px;color:var(--accent);font-weight:700}
+.asset-folder-row{padding:13px 12px;margin:0 10px}.asset-folder-row:last-child{border-bottom:0}
+@media(max-width:649px){.asset-folder-toggle{min-height:52px;padding:10px 11px}.folder-count{font-size:14px}.asset-folder-row{margin:0 4px;padding:12px 4px}}
+.folder-pnl{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0;margin-left:8px}.folder-pnl-label{font-size:11px;color:var(--muted);font-weight:600}.folder-pnl strong{font-size:13px;white-space:normal;text-align:right;overflow-wrap:anywhere}
+@media(max-width:649px){.folder-pnl{margin-left:4px}.folder-pnl strong{font-size:14px}.asset-folder-toggle{flex-wrap:wrap}.folder-name{min-width:0}.folder-count{white-space:nowrap}}
+
+</style></head>
+<body>
+<header><h1>Myworth</h1><p>Personal portfolio tracker · Manual entry only</p></header>
+<nav id="nav">
+<button data-page="Overview" class="active">Overview</button><button data-page="Assets">Assets</button><button data-page="Cash">Cash</button><button data-page="Prices">Price updates</button><button data-page="Incoming">Incoming</button><button data-page="Expenses">Expenses</button><button data-page="Lends">Lends & Borrows</button><button data-page="Settings">Settings</button>
+</nav>
+<main id="app"></main>
+<script>
+const KEY='myWealthPrototypeV1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"assets":[],"cash":[],"incoming":[],"expenses":[],"loans":[]}');
+['assets','cash','incoming','expenses','loans'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
+db.assets.forEach(a=>{if(!Array.isArray(a.priceHistory))a.priceHistory=[];});
+let page='Overview', filter='All', assetSort='invested', assetFoldersOpen={};
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const sum=a=>a.reduce((s,x)=>s+Number(x.amount||0),0);
+const assetValue=()=>db.assets.reduce((s,a)=>s+(Number(a.qty)||0)*(Number(a.current)||0),0);
+const cashValue=()=>sum(db.cash);
+const receivable=()=>db.loans.filter(x=>x.kind==='Lent').reduce((s,x)=>s+Math.max(0,Number(x.principal)-sum(x.payments||[])),0);
+const payable=()=>db.loans.filter(x=>x.kind==='Borrowed').reduce((s,x)=>s+Math.max(0,Number(x.principal)-sum(x.payments||[])),0);
+const networth=()=>assetValue()+cashValue()+receivable()-payable();
+const nav=document.getElementById('nav');
+const mobileToggle=document.createElement('button');mobileToggle.type='button';mobileToggle.className='mobile-nav-toggle';mobileToggle.setAttribute('aria-expanded','false');mobileToggle.setAttribute('aria-controls','nav');mobileToggle.innerHTML='<span class="hamburger" aria-hidden="true">☰</span><span class="mobile-current">Overview</span>';
+nav.insertBefore(mobileToggle,nav.firstChild);
+function closeMobileNav(){nav.classList.remove('menu-open');mobileToggle.setAttribute('aria-expanded','false');}
+mobileToggle.addEventListener('click',()=>{const open=!nav.classList.contains('menu-open');nav.classList.toggle('menu-open',open);mobileToggle.setAttribute('aria-expanded',String(open));});
+function go(p){page=p;document.querySelectorAll('nav button[data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===p);if(b.dataset.page===p)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});mobileToggle.querySelector('.mobile-current').textContent=p==='Lends'?'Lends & Borrows':p;closeMobileNav();render()}
+document.querySelectorAll('nav button[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileNav()});
+document.addEventListener('click',e=>{if(!nav.contains(e.target))closeMobileNav()});
+function card(s){return `<section class="card">${s}</section>`}
+function field(label,name,type='text',required=true,placeholder=''){let numeric=['qty','avg','current'].includes(name);return `<label>${label}</label><input name="${name}" type="${numeric?'text':type}" ${numeric?'inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9.,]/g,\'\').replace(/(\\..*)\\./g,\'$1\')':''} ${required?'required':''} placeholder="${placeholder}">`}
+function empty(msg){return `<div class="empty">${msg}</div>`}
+
+function assetFolderName(type){return ({'IN stocks':'IN Stocks','US stocks':'US Stocks','Mutual Funds':'MF'})[type]||type||'Other'}
+function toggleAssetFolder(type){assetFoldersOpen[type]=!assetFoldersOpen[type];render()}
+function assetsFoldersMarkup(){
+ if(!db.assets.length)return empty('No holdings added. Demo holdings are not included.');
+ const groups=new Map();
+ db.assets.forEach((a,i)=>{const type=a.type||'Other';if(!groups.has(type))groups.set(type,[]);groups.get(type).push({a,i,invested:Number(a.qty||0)*Number(a.avg||0),returns:a.current!==''&&a.current!=null?(Number(a.qty||0)*(Number(a.current)-Number(a.avg||0))) :-Infinity});});
+ const preferred=['IN stocks','Mutual Funds','US stocks','BTC','Gold','Silver','Real estate'];
+ const keys=[...groups.keys()].sort((a,b)=>{let ai=preferred.indexOf(a),bi=preferred.indexOf(b);return (ai<0?999:ai)-(bi<0?999:bi)||a.localeCompare(b)});
+ return keys.map(type=>{const rows=groups.get(type).sort((x,y)=>assetSort==='returns'?y.returns-x.returns:y.invested-x.invested);const label=assetFolderName(type),open=!!assetFoldersOpen[type];const priced=rows.filter(({a})=>a.current!==''&&a.current!=null&&Number.isFinite(Number(a.current)));const invested=priced.reduce((t,{a})=>t+Number(a.qty||0)*Number(a.avg||0),0);const current=priced.reduce((t,{a})=>t+Number(a.qty||0)*Number(a.current||0),0);const pnl=current-invested;const pct=invested>0?(pnl/invested)*100:null;const pnlText=priced.length?`${money(pnl)}${pct===null?'':` (${pct>=0?'+':''}${pct.toFixed(2)}%)`}`:'Awaiting prices';const pnlColor=priced.length?(pnl>=0?'#28734b':'#a33a45'):'var(--muted)';return `<section class="asset-folder"><button type="button" class="asset-folder-toggle" aria-expanded="${open}" onclick="toggleAssetFolder(${JSON.stringify(type).replace(/"/g,'&quot;')})"><span class="folder-symbol" aria-hidden="true"><svg viewBox="0 0 24 20"><path d="M2.5 5.5a2 2 0 0 1 2-2h5l2 2h8a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/><path d="M2.8 7.5h18.4"/></svg></span><span class="folder-name">${label}</span><span class="folder-pnl"><span class="folder-pnl-label">P&amp;L</span><strong style="color:${pnlColor}">${pnlText}</strong></span><span class="folder-count">${rows.length} ${rows.length===1?'asset':'assets'}</span><span class="folder-chevron" aria-hidden="true">${open?'−':'+'}</span></button>${open?rows.map(({a,i})=>`<div class="row asset-folder-row"><div><b>${a.name}</b><div class="notice">Qty ${Number(a.qty).toLocaleString('en-IN',{maximumFractionDigits:8})} · Avg ${money(a.avg)} · Current ${a.current!==''&&a.current!=null?money(a.current):'Awaiting price'}<br>Invested ${money(Number(a.qty)*Number(a.avg))} · Returns ${a.current!==''&&a.current!=null?money(Number(a.qty)*(Number(a.current)-Number(a.avg))):'Awaiting price'}</div></div><div class="asset-actions"><b>${a.current!==''&&a.current!=null?money(a.qty*a.current):'—'}</b><button class="btn secondary smallbtn" onclick="editCurrentPrice(${i})">Edit price</button><button class="btn danger smallbtn" onclick="removeItem('assets',${i})">Delete</button></div></div>`).join(''):''}</section>`}).join('');
+}
+
+function render(){
+let out='';
+if(page==='Overview'){
+out+=card(`<div class="eyebrow">Total net worth</div><div class="big">${money(networth())}</div><div class="muted notice">Assets + cash + money owed to you − money you owe</div>`);
+out+=`<div class="grid">${[['Investments',assetValue()],['Cash & bank',cashValue()],['You are owed',receivable()],['You owe',payable()]].map(([k,v])=>`<section class="card"><div class="eyebrow">${k}</div><strong>${money(v)}</strong></section>`).join('')}</div>`;
+out+=card(`<h2>Asset allocation</h2>${allocationMarkup()}`);
+out+=card(`<h2>Net worth history</h2>${empty('Historical chart will appear as dated snapshots are added.')}`);
+}else if(page==='Assets'){
+out+=card(`<h2>Holdings</h2><div class="eyebrow">Saved ticker names are remembered. Add purchases to an existing holding or create a new one.</div><div class="actions"><button class="btn" onclick="showForm('assetForm')">+ Add asset</button></div><div id="assetForm" class="hidden"><form onsubmit="addAsset(event)"><label>Asset class</label><select name="type" id="assetType" required>${['IN stocks','US stocks','BTC','Mutual Funds','Gold','Silver','Real estate'].map(x=>`<option>${x}</option>`)}</select><label>Choose existing asset or add new</label><select id="assetPicker" name="assetPicker" onchange="assetPickerChanged()"><option value="__new">＋ Add a new ticker</option>${[...new Set(db.assets.map(a=>a.name))].map(n=>`<option value="${n.replace(/"/g,'&quot;')}">${n}</option>`).join('')}</select><div id="newTickerField">${field('Ticker / asset name','name')}</div><div class="grid">${field('Quantity bought','qty','text',true,'e.g. 0.125 or 1,000.50')}${field('Purchase price / unit','avg','text',true,'e.g. 1,234.56')}</div>${field('Current price / unit','current','text',false,'e.g. 1,234.56')}<div class="notice">Current price can be left blank. For an existing ticker, quantity is added and average purchase price is recalculated.</div>${field('Purchase date','date','date',false)}<button class="btn">Save purchase</button></form></div>`);
+out+=card(`<label>Sort holdings</label><select onchange="assetSort=this.value;render()"><option value="invested" ${assetSort==='invested'?'selected':''}>Highest to lowest amount invested</option><option value="returns" ${assetSort==='returns'?'selected':''}>Highest to lowest returns</option></select>${assetsFoldersMarkup()}`);
+}else if(page==='Cash'){
+out+=card(`<h2>Cash & bank balances</h2><div class="big">${money(cashValue())}</div><div class="eyebrow">Manually entered balances</div><div class="actions"><button class="btn" onclick="showForm('cashForm')">+ Add cash balance</button></div><div id="cashForm" class="hidden"><form onsubmit="addCash(event)">${field('Bank / account name or cash label','name')} ${field('Current balance (₹)','amount','text',true,'e.g. 1,23,456.78')} ${field('As of date','date','date',false)}<button class="btn">Save balance</button></form></div>`);
+out+=card(db.cash.length?db.cash.map((c,i)=>`<div class="row"><div><b>${c.name}</b><div class="notice">${c.date||'Date not specified'}</div></div><div><b>${money(c.amount)}</b><button class="btn danger" onclick="removeItem('cash',${i})">Delete</button></div></div>`).join(''):empty('No bank accounts or cash balances added.')) ;
+}else if(page==='Prices'){
+out+=card(`<h2>Update asset prices</h2><p class="notice">Enter the latest price per unit for any assets you want to update. Leave a field blank to keep its current price unchanged. Each saved update is added to that asset’s price history with the date you specify.</p>${db.assets.length?`<form onsubmit="saveAllPrices(event)"><label>Price date</label><input type="date" name="priceDate" value="${new Date().toISOString().slice(0,10)}" required><div class="price-update-list">${db.assets.map((a,i)=>`<div class="row price-update-row"><div><b>${a.name}</b><div class="notice">${a.type} · Current: ${a.current!==''&&a.current!=null?money(a.current):'Awaiting price'}</div></div><div class="price-entry"><label for="price-${i}">Latest price / unit</label><input id="price-${i}" name="price_${i}" type="text" inputmode="decimal" pattern="[0-9.,]*" autocomplete="off" placeholder="Leave blank to skip" oninput="this.value=this.value.replace(/[^0-9.,]/g,'')"></div></div>`).join('')}</div><button class="btn" type="submit">Save price updates</button></form>`:empty('Add assets first. They will appear here automatically.')}`);
+let history=db.assets.flatMap(a=>(a.priceHistory||[]).map(h=>({name:a.name,...h}))).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.recordedAt||'').localeCompare(String(a.recordedAt||'')));
+out+=card(`<h2>Price history</h2><p class="notice">A record of every price you save, including the price and its effective date.</p>${history.length?history.map(h=>`<div class="row"><div><b>${h.name}</b><div class="notice">${h.date||'Date not specified'}</div></div><strong>${money(h.price)} / unit</strong></div>`).join(''):empty('No price updates recorded yet.')}`);
+}else if(page==='Incoming'){
+out+=card(`<h2>Incoming</h2><div class="big">${money(sum(db.incoming))}</div><div class="eyebrow">Money received · tracked separately from cash and net worth</div><div class="actions"><button class="btn" onclick="showForm('incomingForm')">+ Add incoming</button></div><div id="incomingForm" class="hidden"><form onsubmit="addIncoming(event)">${field('Amount (₹)','amount','text',true,'e.g. 1,234.56')} ${field('Source / description','description')}${field('Date received','date','date')}<button class="btn">Save incoming</button></form></div>`);
+out+=card(db.incoming.length?[...db.incoming].reverse().map((x,j)=>{let i=db.incoming.length-1-j;return `<div class="row"><div><b>${x.description}</b><div class="notice">${x.date||'Date not specified'}</div></div><div><b>${money(x.amount)}</b><button class="btn danger" onclick="removeItem('incoming',${i})">Delete</button></div></div>`}).join(''):empty('No incoming money recorded.'));
+}else if(page==='Settings'){
+out+=card(`<h2>Backup & restore</h2><p class="notice">Export a complete backup of your Myworth data. Keep the JSON file somewhere safe. You can restore it in a newer version of the app to bring your records back.</p><div class="actions"><button class="btn" onclick="backupData()">Download complete backup</button></div><h3 style="margin-top:22px">Restore from backup</h3><p class="notice">Restoring replaces the data currently stored in this app with the data in your selected backup file.</p><input id="restoreFile" type="file" accept=".json,application/json"><button class="btn secondary" onclick="restoreData()">Restore backup</button><p class="notice">Backups include assets and purchase details, cash balances, incoming records, expenses, and lends & borrows with payment history. Data remains stored locally on this device unless you export a backup.</p>`);
+}else if(page==='Expenses'){
+out+=card(`<h2>Expenses</h2><div class="big">${money(sum(db.expenses))}</div><div class="eyebrow">Total recorded expenses · Not deducted from net worth</div><div class="actions"><button class="btn" onclick="showForm('expenseForm')">+ Add expense</button></div><div id="expenseForm" class="hidden"><form onsubmit="addExpense(event)">${field('Amount (₹)','amount','text',true,'e.g. 1,234.56')} ${field('Description','description')}<label>Category</label><select name="category">${['Groceries','Dining','Transport','Shopping','Bills & Utilities','Health','Fitness','Travel','Entertainment','Personal','Other'].map(x=>`<option>${x}</option>`)}</select>${field('Date','date','date')}<label>Payment method</label><select name="method">${['Cash','AXIS CC','ICICI CC','Debit card','UPI','Bank transfer'].map(x=>`<option>${x}</option>`)}</select><button class="btn">Save expense</button></form></div>`);
+out+=card(db.expenses.length?db.expenses.map((e,i)=>`<div class="row"><div><b>${e.description}</b><div class="notice">${e.category} · ${e.date} · ${e.method}</div></div><div><b>${money(e.amount)}</b><button class="btn danger" onclick="removeItem('expenses',${i})">Delete</button></div></div>`).join(''):empty('No expenses recorded.')) ;
+}else if(page==='Lends'){
+out+=card(`<h2>Lends & Borrows</h2><div class="grid"><div class="metric"><span class="eyebrow">You are owed</span><strong>${money(receivable())}</strong></div><div class="metric"><span class="eyebrow">You owe</span><strong>${money(payable())}</strong></div></div><div class="actions"><button class="btn" onclick="showForm('loanForm')">+ Add record</button></div><div id="loanForm" class="hidden"><form onsubmit="addLoan(event)"><label>Record type</label><select name="kind"><option>Lent</option><option>Borrowed</option></select>${field('Person name','person')}${field('Principal amount (₹)','principal','text',true,'e.g. 1,234.56')}${field('Date','date','date')}${field('Due date (optional)','due','date',false)}${field('Purpose / notes','notes','text',false)}<button class="btn">Save record</button></form></div>`);
+let records=db.loans.filter(x=>filter==='All'||(filter==='Settled'?Number(x.principal)<=sum(x.payments||[]):x.kind===filter));
+out+=card(`<div class="actions">${['All','Lent','Borrowed','Settled'].map(f=>`<button class="btn ${filter===f?'':'secondary'}" onclick="filter='${f}';render()">${f}</button>`).join('')}</div>${records.length?records.map((l,i)=>{let paid=sum(l.payments||[]),outstanding=Math.max(0,l.principal-paid);return `<div class="row"><div><b>${l.person} · ${l.kind}</b><div class="notice">Original ${money(l.principal)} · Paid ${money(paid)} · Outstanding ${money(outstanding)}${l.due?' · Due '+l.due:''}</div>${outstanding?`<button class="btn secondary" onclick="recordPayment(${db.loans.indexOf(l)})">Record ${l.kind==='Lent'?'repayment':'payment'}</button>`:'<span class="pill">Settled</span>'}<div class="notice">${(l.payments||[]).map(p=>`${money(p.amount)} on ${p.date} (${p.method})`).join('<br>')}</div></div><button class="btn danger" onclick="removeItem('loans',${db.loans.indexOf(l)})">Delete</button></div>`}).join(''):empty('No records in this section.')}`);
+}
+document.getElementById('app').innerHTML=out;
+}
+function assetPickerChanged(){let v=document.getElementById('assetPicker').value;document.getElementById('newTickerField').classList.toggle('hidden',v!=='__new');if(v!=='__new'){let a=db.assets.find(x=>x.name===v);if(a)document.getElementById('assetType').value=a.type;}}
+function recordAssetPrice(a,price,date){if(!Array.isArray(a.priceHistory))a.priceHistory=[];a.current=price;a.priceUpdatedAt=new Date().toISOString();a.priceHistory.push({price,date,recordedAt:new Date().toISOString()});}
+function saveAllPrices(e){e.preventDefault();let f=e.target,date=f.elements.priceDate.value;if(!date)return alert('Choose the date for these prices');let changed=0;db.assets.forEach((a,i)=>{let raw=f.elements['price_'+i].value.trim();if(raw==='')return;let price=parseAmount(raw);if(!Number.isFinite(price)||price<0)return;recordAssetPrice(a,price,date);changed++;});if(!changed)return alert('Enter at least one valid price');save();alert(changed+' asset price update(s) saved with history.');render()}
+function editCurrentPrice(i){let a=db.assets[i];let value=prompt('Enter new current price per unit for '+a.name+' (commas and decimals allowed)',a.current===''?'':String(a.current));if(value===null)return;let parsed=parseAmount(value);if(value.trim()===''||!Number.isFinite(parsed)||parsed<0)return alert('Enter a valid current price');let date=prompt('Date of this price (YYYY-MM-DD)',new Date().toISOString().slice(0,10));if(date===null||!date.trim())return;recordAssetPrice(a,parsed,date.trim());save();render()}
+function allocationMarkup(){let grouped=new Map();db.assets.forEach(a=>{let hasPrice=a.current!==''&&a.current!=null;let value=(Number(a.qty)||0)*(Number(a.current)||0);if(!hasPrice||value<=0)return;let type=a.type||'Other';let key=type==='IN stocks'?'IN Stocks':type==='US stocks'?'US Stocks':a.name;let current=grouped.get(key)||{name:key,value:0};current.value+=value;grouped.set(key,current)});let items=[...grouped.values()];let total=items.reduce((s,x)=>s+x.value,0);if(!total)return empty('Add assets and current prices to see your allocation.');let palette=['#315fe8','#13a58b','#f59e0b','#8b5cf6','#ef6480','#0ea5e9','#64748b','#84a83b'];let cursor=0;let stops=items.map((x,i)=>{let from=cursor;cursor+=x.value/total*100;return `${palette[i%palette.length]} ${from}% ${cursor}%`}).join(', ');return `<div class="pie-wrap"><div class="pie" style="background:conic-gradient(${stops})"></div><div class="legend">${items.map((x,i)=>`<div class="legend-item"><span class="swatch" style="background:${palette[i%palette.length]}"></span><span>${x.name}</span><b style="margin-left:auto">${(x.value/total*100).toFixed(1)}%</b></div>`).join('')}<div class="notice" style="margin-top:8px">Based on holdings with current prices · Total ${money(total)}</div></div></div>`}
+function showForm(id){document.getElementById(id).classList.toggle('hidden')}
+function parseAmount(value){let s=String(value??'').replace(/,/g,'').trim();return s===''?0:Number(s)}
+function data(form){return Object.fromEntries(new FormData(form).entries())}
+function addAsset(e){e.preventDefault();let x=data(e.target);let selected=document.getElementById('assetPicker').value;x.qty=parseAmount(x.qty);x.avg=parseAmount(x.avg);x.current=x.current.trim()===''?'':parseAmount(x.current);if(!(x.qty>0)||!(x.avg>=0)||!Number.isFinite(x.qty)||!Number.isFinite(x.avg))return alert('Enter a valid quantity and purchase price');if(selected!=='__new'){let existing=db.assets.find(a=>a.name===selected);if(!existing)return alert('Please choose the asset again');let oldQty=Number(existing.qty)||0;existing.avg=((oldQty*Number(existing.avg||0))+(x.qty*x.avg))/(oldQty+x.qty);existing.qty=oldQty+x.qty;if(x.current!=='')recordAssetPrice(existing,x.current,new Date().toISOString().slice(0,10));if(x.date)existing.lastPurchaseDate=x.date;}else{if(!x.name.trim())return alert('Enter a ticker or asset name');delete x.assetPicker;if(x.current!==''&&Number.isFinite(x.current))x.priceHistory=[{price:x.current,date:new Date().toISOString().slice(0,10),recordedAt:new Date().toISOString()}];else x.priceHistory=[];db.assets.push(x);}save();render()}
+function addCash(e){e.preventDefault();let x=data(e.target);x.amount=parseAmount(x.amount);db.cash.push(x);save();render()}
+function addIncoming(e){e.preventDefault();let x=data(e.target);x.amount=parseAmount(x.amount);if(!(x.amount>0)||!Number.isFinite(x.amount))return alert('Enter a valid amount');db.incoming.push(x);save();render()}
+function backupData(){let payload={app:'Myworth',version:1,exportedAt:new Date().toISOString(),data:db};let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='Myworth-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)}
+function restoreData(){let f=document.getElementById('restoreFile').files[0];if(!f)return alert('Choose a Myworth backup JSON file first');if(!confirm('This will replace all current Myworth data. Continue?'))return;let r=new FileReader();r.onload=()=>{try{let parsed=JSON.parse(r.result);let next=parsed.data||parsed;if(!next||!Array.isArray(next.assets)||!Array.isArray(next.cash)||!Array.isArray(next.expenses)||!Array.isArray(next.loans))throw new Error('Invalid backup structure');db={assets:next.assets,cash:next.cash,incoming:Array.isArray(next.incoming)?next.incoming:[],expenses:next.expenses,loans:next.loans};save();alert('Backup restored successfully');go('Overview')}catch(err){alert('Could not restore this file. Please select a valid Myworth backup.')}};r.readAsText(f)}
+function addExpense(e){e.preventDefault();let x=data(e.target);x.amount=parseAmount(x.amount);db.expenses.push(x);save();render()}
+function addLoan(e){e.preventDefault();let x=data(e.target);x.principal=parseAmount(x.principal);x.payments=[];db.loans.push(x);save();render()}
+function removeItem(k,i){if(confirm('Delete this record?')){db[k].splice(i,1);save();render()}}
+function recordPayment(i){let amount=prompt('Payment amount in ₹');if(amount===null)return;amount=parseAmount(amount);if(!(amount>0))return alert('Enter a valid amount');let date=prompt('Payment date (YYYY-MM-DD)',new Date().toISOString().slice(0,10));let method=prompt('Payment method','UPI');let l=db.loans[i];if(sum(l.payments||[])+amount>l.principal)return alert('Payment exceeds outstanding balance');l.payments.push({amount,date,method});save();render()}
+render();
+</script></body></html>
